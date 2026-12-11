@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolCheck — Plain-English Solana Safety &amp; Multi-Fiat Pay</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icon.svg" alt="SolCheck logo" class="logo" />
+        <div>
+          <div class="brand-name">SolCheck</div>
+          <div class="brand-sub">Plain-English Solana Safety &amp; Local-Currency Pay</div>
+        </div>
+      </div>
+      <div class="top-controls">
+        <select id="globalFiat" class="select-pill" aria-label="Display currency">
+          <option value="USD">USD ($)</option>
+          <option value="MXN" selected>MXN (MX$)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="BRL">BRL (R$)</option>
+          <option value="PHP">PHP (₱)</option>
+          <option value="CAD">CAD (C$)</option>
+          <option value="NGN">NGN (₦)</option>
+        </select>
+        <button id="connectWalletBtn" class="btn-wallet">Connect Wallet</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Check any Solana token in plain English.<br />Pay in your local currency.</h1>
+      <p>No 10-tab charts or crypto jargon. Paste a Solana token for an instant traffic-light verdict, generate a shareable Solana Blink, or quote any merchant bill in your currency with live CoinGecko data.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="check">1. Check Before You Swap</button>
+        <button class="tab" data-tab="pay">2. Pay in Your Currency</button>
+        <button class="tab" data-tab="digest">3. Plain-English Wallet Digest</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: PRE-SWAP TOKEN CHECK -->
+    <main id="tab-check" class="panel active">
+      <div class="card">
+        <label class="field-label" for="mintInput">Paste any Solana token address</label>
+        <div class="input-row">
+          <input id="mintInput" type="text" placeholder="e.g. JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" value="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" />
+          <button id="checkBtn" class="btn-primary">Check Safety</button>
+        </div>
+        <div class="quick-chips">
+          <span class="chip-label">Quick try:</span>
+          <button class="chip" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+          <button class="chip" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+          <button class="chip" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+          <button class="chip" data-mint="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</button>
+        </div>
+      </div>
+
+      <div id="checkResult" class="result-area hidden"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Trending Long-Tail Solana Pools (Live)</h2>
+          <span class="badge-cg">Data powered by CoinGecko API</span>
+        </div>
+        <div id="trendingGrid" class="trending-grid">
+          <div class="muted">Loading live Solana pools from CoinGecko...</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: MULTI-FIAT SOLANA PAY CHECKOUT -->
+    <main id="tab-pay" class="panel hidden">
+      <div class="card">
+        <h2>Pay With Any Solana Token — Priced in Local Fiat</h2>
+        <p class="muted">Merchants enter a price in MXN, USD, EUR, GBP, BRL, or PHP. SolCheck quotes the live CoinGecko rate, checks DEX pool liquidity, and builds a Solana Pay QR + shareable Solana Blink.</p>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="payAmount">Bill Amount</label>
+            <input id="payAmount" type="number" min="1" step="any" value="500" />
+          </div>
+          <div>
+            <label class="field-label" for="payFiat">Merchant Currency</label>
+            <select id="payFiat">
+              <option value="MXN" selected>MXN — Mexican Peso</option>
+              <option value="USD">USD — US Dollar</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="GBP">GBP — British Pound</option>
+              <option value="BRL">BRL — Brazilian Real</option>
+              <option value="PHP">PHP — Philippine Peso</option>
+              <option value="CAD">CAD — Canadian Dollar</option>
+              <option value="NGN">NGN — Nigerian Naira</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="payToken">Customer Pays With</label>
+            <select id="payToken">
+              <option value="So11111111111111111111111111111111111111112">SOL (Native Solana)</option>
+              <option value="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC (Solana)</option>
+              <option value="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" selected>JUP (Jupiter)</option>
+              <option value="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="payMemo">Merchant Label</label>
+            <input id="payMemo" type="text" value="Cafe Tamazula" />
+          </div>
+        </div>
+        <div style="margin-top: 14px;">
+          <label class="field-label" for="payRecipient">Merchant Solana Wallet Address</label>
+          <input id="payRecipient" type="text" value="Ho5vmods3ZvjAegHJ8mZTnDa1zbp2Rw4HDNy8Ni2bjfU" />
+        </div>
+        <div style="margin-top: 16px;">
+          <button id="quoteBtn" class="btn-primary">Generate Live Quote, QR &amp; Solana Blink</button>
+        </div>
+      </div>
+
+      <div id="quoteResult" class="result-area hidden"></div>
+    </main>
+
+    <!-- TAB 3: WALLET DIGEST -->
+    <main id="tab-digest" class="panel hidden">
+      <div class="card">
+        <h2>Plain-English Wallet Digest</h2>
+        <p class="muted">Connect your Solana wallet or paste any public address to see what your holdings are worth in your local currency with zero spreadsheet clutter.</p>
+        <div class="input-row">
+          <input id="walletInput" type="text" placeholder="Paste any Solana wallet address..." value="toly.sol or pubkey..." />
+          <button id="digestBtn" class="btn-primary">Get Digest</button>
+        </div>
+        <div class="quick-chips">
+          <span class="chip-label">Sample mainnet wallet:</span>
+          <button class="chip wallet-chip" data-wallet="86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY">Solana Foundation Sample</button>
+        </div>
+      </div>
+      <div id="digestResult" class="result-area hidden"></div>
+    </main>
+
+    <footer class="footer">
+      <div>SolCheck Blink &amp; Pay — Built for the CoinGecko × Superteam Long Tail Hackathon</div>
+      <div><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data powered by CoinGecko API</a> · <a href="/actions.json" target="_blank">actions.json</a></div>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

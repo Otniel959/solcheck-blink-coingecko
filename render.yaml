@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: solcheck-blink-coingecko
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: SOLANA_RPC_URL
+        value: https://api.mainnet-beta.solana.com
